@@ -41,8 +41,8 @@ Segments are always printed in this order, joined by a dim ` │ `. A segment wi
 
 | id | What it shows | Colors / thresholds |
 |---|---|---|
-| `model` | Model display name, e.g. `Opus 5.5` | bold |
-| `effort` | Effort level, e.g. `high` | dim gray |
+| `model` | Model display name, e.g. `Opus 5.5` | orange, bold |
+| `effort` | Effort level, e.g. `high` | by level: `low` gray, `medium` blue, `high` violet, `xhigh` light magenta, `max` magenta |
 | `session` | `◉ <session name> · <start time>` | dim |
 | `git` | `⎇ <branch>` (short sha when HEAD is detached), `⌂ <folder>` for a linked worktree, `↑<n>` commits ahead of the base branch | branch light gray, worktree dim, ahead count green |
 | `fiveHour` | 5-hour quota window: `5h <bar> <pct>%` plus `↺<reset time>` | green below 70%, orange from 70%, red from 90% |

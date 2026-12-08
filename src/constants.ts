@@ -5,7 +5,18 @@ export const COLORS = {
   dim: 244,
   git: 250,
   ahead: 114,
+  /** Claude's terracotta; distinct from `warn` so the model never reads as a warning. */
+  model: 173,
 } as const;
+
+/** Effort level → ANSI 256 color, cool hues from gray to magenta. Unknown levels use `COLORS.dim`. */
+export const EFFORT_COLORS: Readonly<Record<string, number>> = {
+  low: 244,
+  medium: 75,
+  high: 141,
+  xhigh: 171,
+  max: 201,
+};
 
 export const THRESHOLDS = {
   windowWarn: 70,
