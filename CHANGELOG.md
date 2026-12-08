@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The model name is printed in orange (ANSI 256 color 173) as well as bold.
+- The effort level is colored by level so `medium` and `high` are told apart at a glance: `low`
+  gray, `medium` blue, `high` violet, `xhigh` light magenta, `max` magenta. Unknown levels stay
+  dim gray.
+
 ## [0.4.1] - 2026-11-25
 
 ### Changed
