@@ -87,6 +87,11 @@ async function main(args: readonly string[]): Promise<number> {
     const { runUninstall } = await import("./commands/uninstall.ts");
     return runUninstall(process.env, io);
   }
+  if (first === CLI.commands.codexMcp) {
+    const { serveCodexStatusline } = await import("./codex/mcp.ts");
+    await serveCodexStatusline(packageVersion());
+    return 0;
+  }
   if (first === CLI.commands.details) {
     const { runDetails } = await import("./commands/details.ts");
     return runDetails(process.env, io);
