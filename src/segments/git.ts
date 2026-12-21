@@ -49,8 +49,7 @@ interface GitState {
   ahead: number;
 }
 
-function readGit({ input, runGit }: RenderContext): GitState | null {
-  const dir = input.currentDir;
+export function readGit(dir: string | undefined, runGit: GitRunner): GitState | null {
   if (dir === undefined) return null;
   const root = runGit(dir, ["rev-parse", "--show-toplevel"]);
   if (!root) return null;
@@ -74,7 +73,7 @@ function readGit({ input, runGit }: RenderContext): GitState | null {
 }
 
 function render(ctx: RenderContext): readonly Piece[] | null {
-  const state = readGit(ctx);
+  const state = readGit(ctx.input.currentDir, ctx.runGit);
   if (state === null) return null;
   const { ansi } = ctx;
 
@@ -89,7 +88,7 @@ function render(ctx: RenderContext): readonly Piece[] | null {
 }
 
 function detail(ctx: RenderContext): readonly DetailRow[] | null {
-  const state = readGit(ctx);
+  const state = readGit(ctx.input.currentDir, ctx.runGit);
   if (state === null) return null;
   const { ansi } = ctx;
 

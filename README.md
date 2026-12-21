@@ -1,6 +1,6 @@
 # claude-statusbar
 
-A cross-platform status line for Claude Code: model, effort, session, git, quota windows and context usage, each one switchable.
+A cross-platform status line for **Claude Code** and **Codex CLI**. Claude Code runs a status command with individually configurable segments. Codex CLI uses a custom MCP footer with the linked Git worktree, quota bars, context and cumulative cache usage.
 
 ![claude-statusbar at the bottom of a Claude Code session: model, effort, session, 5h and 7d quota bars with reset times, and context usage](docs/images/screenshot.jpg)
 
@@ -14,7 +14,7 @@ Opus 5.5 │ high │ ◉ api-worker │ ⎇ feat/x ⌂ wt-a ↑2 │ 5h ▓▓�
 - `git` on your `PATH` (optional; without it the git segment is simply hidden)
 - macOS, Linux or Windows
 
-## Install
+## Install in Claude Code
 
 ```bash
 npm i -g @hhsm95/claude-statusbar
@@ -32,6 +32,18 @@ Every other key of `settings.json` is left untouched. If you already had a diffe
 For a non-interactive install (CI, scripts, dotfiles) use `claude-statusbar init --yes`. It is also used automatically when stdin is not a TTY.
 
 Other commands: `claude-statusbar details` (see [Details](#details)), `claude-statusbar --help` / `-h` and `claude-statusbar --version` / `-v`.
+
+## Install in Codex CLI
+
+The MCP footer is tested with Codex CLI 0.179.0. Build from this checkout with `npm run build`, then register the local MCP provider. Use the absolute path to the built entry point.
+
+```bash
+codex mcp add codex-statusbar -- node /absolute/path/to/claude-statusbar/dist/cli.js codex-mcp
+```
+
+Open a new Codex session and select **Choose a status line provider → Codex Statusbar** in `/statusline`. You can return to the built-in footer by picking **Default status line** in the same menu.
+
+The footer displays the model, reasoning level, thread name, Git branch, linked worktree folder, commits ahead, quota bars with local reset times, and context usage when Codex supplies the corresponding data. Its cache percentage is the share of input tokens served from cache across the thread. Codex's provider snapshot has no cache expiry timestamp, so a countdown is unavailable.
 
 ## Segments
 

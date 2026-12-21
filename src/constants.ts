@@ -158,7 +158,7 @@ export const CLI = {
   helpFlags: ["--help", "-h"],
   versionFlags: ["--version", "-v"],
   yesFlag: "--yes",
-  commands: { init: "init", uninstall: "uninstall", details: "details" },
+  commands: { init: "init", uninstall: "uninstall", details: "details", codexMcp: "codex-mcp" },
   usage: [
     "Usage:",
     "  claude-statusbar              Render the status line from Claude Code's JSON on stdin",
@@ -167,6 +167,7 @@ export const CLI = {
     "  claude-statusbar uninstall    Restore the previous status line, or remove this one",
     "  claude-statusbar details      Show the full details of the current session",
     "                                (run it inside Claude Code as: ! claude-statusbar details)",
+    "  claude-statusbar codex-mcp    Serve the Codex CLI footer over stdio MCP",
     "  claude-statusbar --help       Show this help",
     "  claude-statusbar --version    Show the version",
   ].join("\n"),
@@ -262,3 +263,31 @@ export const THOUSAND = 1000;
 export const TEN_THOUSAND = 10_000;
 export const HUNDRED_THOUSAND = 100_000;
 export const FALLBACK_BASES = ["main", "master"] as const;
+
+export const CODEX_STATUSLINE = {
+  name: "codex-statusbar",
+  tool: "statusline",
+  title: "Codex Statusbar",
+  description: "Show model, Git worktree, usage and quotas in the Codex footer.",
+  uri: "ui://codex-statusbar/footer",
+  stateKey: "com.openai/codex-statusline-state",
+  protocol: "2025-06-18",
+  mimeType: "application/json",
+  gitRefreshMs: 5000,
+  gitBudgetMs: 2000,
+  maxFieldLength: 160,
+  quotaId: "codex",
+  windows: [
+    { minutes: 300, label: WINDOW_LABELS.fiveHour },
+    { minutes: 10080, label: WINDOW_LABELS.sevenDay },
+  ],
+  cacheLabel: "cache",
+  cumulativeLabel: "cumulative",
+  errors: {
+    parse: { code: -32700, message: "Parse error" },
+    request: { code: -32600, message: "Invalid request" },
+    method: { code: -32601, message: "Method not found" },
+    params: { code: -32602, message: "Invalid parameters" },
+    resource: { code: -32002, message: "Resource not found" },
+  },
+} as const;
