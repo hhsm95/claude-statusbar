@@ -35,11 +35,14 @@ Other commands: `claude-statusbar details` (see [Details](#details)), `claude-st
 
 ## Install in Codex CLI
 
-The MCP footer is tested with Codex CLI 0.179.0. Build from this checkout with `npm run build`, then register the local MCP provider. Use the absolute path to the built entry point.
+The MCP footer is available in `@hhsm95/claude-statusbar` 0.6.0 and works with Codex CLI 0.179.0. Install the package globally and register it as a local MCP provider:
 
 ```bash
-codex mcp add codex-statusbar -- node /absolute/path/to/claude-statusbar/dist/cli.js codex-mcp
+npm i -g @hhsm95/claude-statusbar
+codex mcp add codex-statusbar -- claude-statusbar codex-mcp
 ```
+
+For a source checkout, run `npm run build` and register `node /absolute/path/to/claude-statusbar/dist/cli.js codex-mcp` as the provider command.
 
 Open a new Codex session and select **Choose a status line provider → Codex Statusbar** in `/statusline`. You can return to the built-in footer by picking **Default status line** in the same menu.
 
